@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_invoice_lines
+    description: >
+      One row per real invoice line. Typed; the 2009-2010 sheet's copy of 1-9 Dec 2010 dropped;
+      exact repeated lines (same invoice, item, quantity, price, minute) kept once.
+    columns:
+      - name: line_id
+        description: md5 of every column, unique once repeats are removed.
+        data_tests: [unique, not_null]
+      - name: invoice
+        data_tests: [not_null]
+      - name: stock_code
+        data_tests: [not_null]
+      - name: quantity
+        data_tests: [not_null]
+      - name: invoiced_at
+        data_tests: [not_null]
+      - name: unit_price
+        data_tests: [not_null]
+      - name: customer_id
+        description: Blank for about a fifth of lines (guest checkouts); those lines still count as revenue.

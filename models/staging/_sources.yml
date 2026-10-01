@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: uci
+    description: UCI Online Retail II (Chen, 2019; CC BY 4.0), flattened from its two Excel sheets by download.py.
+    tables:
+      - name: online_retail_ii
+        description: Every invoice line of a UK online gift retailer, 1 Dec 2009 - 9 Dec 2011, exactly as published (all text).
+        config:
+          external_location: "read_csv('data/raw/online_retail_ii.csv', header = true, all_varchar = true)"
+        columns:
+          - name: invoice
+            description: Invoice number. Starts with C for a cancellation, A for a bad-debt adjustment.
+          - name: sheet
+            description: Which Excel sheet the line came from ("Year 2009-2010" or "Year 2010-2011").

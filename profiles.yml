@@ -1,0 +1,8 @@
+# Run dbt with --profiles-dir . (or: export DBT_PROFILES_DIR=.)
+retail:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: retail.duckdb
+      threads: 4

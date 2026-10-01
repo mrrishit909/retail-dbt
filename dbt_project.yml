@@ -1,0 +1,23 @@
+name: retail
+version: "1.0.0"
+profile: retail
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+models:
+  retail:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  retail:
+    stock_code_kinds:
+      +column_types:
+        stock_code: varchar
+        kind: varchar
