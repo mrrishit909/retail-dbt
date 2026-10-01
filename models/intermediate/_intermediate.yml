@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: int_invoice_lines_classified
+    description: Every staged line with its stock kind (from the seed) and exactly one line type.
+    columns:
+      - name: line_id
+        data_tests: [unique, not_null]
+      - name: stock_kind
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [product, postage, manual, discount, sample, fee, adjustment, test, voucher]
+      - name: line_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [sale, cancellation, non_product, bad_debt_adjustment, stock_adjustment]
