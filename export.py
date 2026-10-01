@@ -14,12 +14,12 @@ HERE = Path(__file__).parent
 QUERIES = {
     "monthly_revenue": "select * from main.mart_monthly_revenue order by month",
     "cohort_retention": "select * from main.mart_cohort_retention order by cohort_month, months_since_first",
-    "segments": """select segment, count(*) as customers, sum(revenue) as revenue,
-                          count(*) / sum(count(*)) over () as customer_share, sum(revenue) / sum(sum(revenue)) over () as revenue_share
-                   from main.dim_customers group by 1 order by revenue desc""",
+    "segments": """select segment, count(*) as customers, sum(net_revenue) as net_revenue,
+                          count(*) / sum(count(*)) over () as customer_share, sum(net_revenue) / sum(sum(net_revenue)) over () as revenue_share
+                   from main.dim_customers group by 1 order by net_revenue desc""",
     "line_types": """select line_type, count(*) as lines, sum(line_amount) as amount
                      from main.int_invoice_lines_classified group by 1 order by lines desc""",
-    "top_products": "select * from main.dim_products order by revenue desc limit 20",
+    "top_products": "select * from main.dim_products order by net_revenue desc limit 20",
 }
 
 

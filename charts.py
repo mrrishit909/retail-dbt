@@ -66,7 +66,7 @@ def main():
     fig, ax = plt.subplots(figsize=(10, 4.2))
     y = np.arange(len(s))
     ax.barh(y + 0.2, s["customer_share"], height=0.38, color=DIM, label="share of customers")
-    ax.barh(y - 0.2, s["revenue_share"], height=0.38, color=NET, label="share of revenue")
+    ax.barh(y - 0.2, s["revenue_share"], height=0.38, color=NET, label="share of net revenue")
     for i, (cs, rs) in enumerate(zip(s["customer_share"], s["revenue_share"])):
         ax.text(cs + 0.01, i + 0.2, f"{cs:.0%}", va="center", fontsize=9, color=INK)
         ax.text(rs + 0.01, i - 0.2, f"{rs:.0%}", va="center", fontsize=9, color=INK)
