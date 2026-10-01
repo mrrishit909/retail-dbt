@@ -21,3 +21,6 @@ seeds:
       +column_types:
         stock_code: varchar
         kind: varchar
+
+flags:
+  send_anonymous_usage_stats: false
